@@ -24,11 +24,18 @@ export const generatePdfFromElement = async (element, filename = 'VEDA_Quotation
       useCORS: true,
       logging: false,
       backgroundColor: '#FFFFFF',
-      windowWidth: 1024,
+      windowWidth: 1280,
       onclone: (clonedDoc) => {
         const clonedEl = clonedDoc.querySelector('[data-pdf-root="true"]');
         if (clonedEl) {
           clonedEl.classList.add('pdf-export-mode');
+          let parent = clonedEl.parentElement;
+          while (parent && parent !== clonedDoc.body) {
+            parent.style.maxWidth = 'none';
+            parent.style.width = 'auto';
+            parent.style.overflow = 'visible';
+            parent = parent.parentElement;
+          }
         }
       }
     });
@@ -56,8 +63,8 @@ export const generatePdfFromElement = async (element, filename = 'VEDA_Quotation
     pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, '', 'FAST');
     heightLeft -= pageHeight;
 
-    // Handle multi-page if content overflows A4
-    while (heightLeft > 5) {
+    // Handle multi-page only if content genuinely overflows A4
+    while (heightLeft > 8) {
       position = heightLeft - imgHeight;
       pdf.addPage();
       pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, '', 'FAST');

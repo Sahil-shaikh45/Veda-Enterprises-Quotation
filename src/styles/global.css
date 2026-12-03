@@ -294,9 +294,13 @@ a:hover {
 /* Force crisp desktop A4 layout during PDF capture */
 .quotation-a4-page.pdf-export-mode {
   width: 820px !important;
+  min-width: 820px !important;
   max-width: 820px !important;
-  min-height: 1120px !important;
+  min-height: auto !important;
+  flex-shrink: 0 !important;
   padding: 36px 40px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 /* Tablet / iPad Breakpoints (<= 991.98px) */
@@ -414,5 +418,6 @@ a:hover {
     padding: 20px 24px !important;
     width: 100% !important;
     max-width: 100% !important;
+    min-height: auto !important;
   }
 }
