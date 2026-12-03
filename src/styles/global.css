@@ -401,23 +401,100 @@ a:hover {
 }
 
 /* Print Specific Rules for Quotation */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
 @media print {
-  .no-print {
+  .no-print,
+  .admin-sidebar,
+  .admin-topbar,
+  .admin-backdrop,
+  .Toastify {
     display: none !important;
   }
+
+  html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
+
+  .admin-wrapper,
+  .admin-main,
+  .admin-body,
+  .container-fluid {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+
   .print-page,
   .quotation-a4-page {
     box-shadow: none !important;
     border: none !important;
-    margin: 0 !important;
-    padding: 20px 24px !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    padding: 12mm 14mm !important;
     width: 100% !important;
     max-width: 100% !important;
     min-height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Keep desktop 2-column A4 layout even though print width is < 768px */
+  .quotation-a4-page .flex-sm-row {
+    flex-direction: row !important;
+  }
+  .quotation-a4-page .align-items-sm-center {
+    align-items: center !important;
+  }
+  .quotation-a4-page .align-items-sm-end {
+    align-items: flex-end !important;
+  }
+  .quotation-a4-page .text-sm-end {
+    text-align: right !important;
+  }
+  .quotation-a4-page .ms-sm-auto {
+    margin-left: auto !important;
+  }
+  .quotation-a4-page .w-sm-auto {
+    width: auto !important;
+  }
+  .quotation-a4-page .col-md-7 {
+    flex: 0 0 auto !important;
+    width: 58.333333% !important;
+  }
+  .quotation-a4-page .col-md-5 {
+    flex: 0 0 auto !important;
+    width: 41.666667% !important;
+  }
+  .quotation-a4-page .order-md-1 {
+    order: 1 !important;
+  }
+  .quotation-a4-page .order-md-2 {
+    order: 2 !important;
+  }
+  .quotation-a4-page .ms-md-auto {
+    margin-left: auto !important;
+  }
+
+  /* Prevent table horizontal scrollbar or clipping in print */
+  .quotation-a4-page .table-responsive {
+    overflow: visible !important;
+  }
+  .quotation-a4-page table {
+    min-width: 100% !important;
+    width: 100% !important;
   }
 }
