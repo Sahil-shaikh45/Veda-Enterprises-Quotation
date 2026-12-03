@@ -234,14 +234,14 @@ const QuotationDocument = React.forwardRef(({ quotation }, ref) => {
                     <td style={{ padding: '9px 8px', textAlign: 'center', borderRight: '1px solid #E8DDD2' }}>
                       {item.gstRate || item.gstPercentage || 0}%
                     </td>
-                    <td style={{ padding: '9px 8px', textAlign: 'right', color: '#54240D', borderRight: '1px solid #E8DDD2' }}>
-                      {formatCurrency(item.gstAmount, true)}
+                    <td style={{ padding: '9px 8px', textAlign: 'right', color: '#54240D', borderRight: '1px solid #E8DDD2', whiteSpace: 'nowrap' }}>
+                      {formatCurrency(item.gstAmount, false)}
                     </td>
-                    <td style={{ padding: '9px 8px', textAlign: 'right', borderRight: '1px solid #E8DDD2' }}>
-                      {formatCurrency(item.rate, true)}
+                    <td style={{ padding: '9px 8px', textAlign: 'right', borderRight: '1px solid #E8DDD2', whiteSpace: 'nowrap' }}>
+                      {formatCurrency(item.rate, false)}
                     </td>
-                    <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: '700', color: '#54240D' }}>
-                      {formatCurrency(item.totalAmount, true)}
+                    <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: '700', color: '#54240D', whiteSpace: 'nowrap' }}>
+                      {formatCurrency(item.totalAmount, false)}
                     </td>
                   </tr>
                 );
