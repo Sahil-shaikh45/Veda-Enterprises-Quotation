@@ -91,40 +91,6 @@ const CreateQuotation = () => {
         // Auto-generate next quotation number
         const nextNum = getNextQuotationNumber(quots);
         setQuotationNumber(nextNum);
-
-        // Preselect Bharat Gears Limited if available
-        const bharatGears = custs.find(c => c.companyName.toUpperCase().includes('BHARAT GEARS'));
-        if (bharatGears) {
-          setSelectedCustomerId(bharatGears.id);
-        } else if (custs.length > 0) {
-          setSelectedCustomerId(custs[0].id);
-        }
-
-        // Add 2 initial default items from products
-        if (prods.length >= 2) {
-          setItems([
-            {
-              id: `item-${Date.now()}-1`,
-              productId: prods[0].id,
-              productCode: prods[0].productCode,
-              description: prods[0].productName,
-              unit: prods[0].unit,
-              quantity: 2,
-              rate: prods[0].rate,
-              gstRate: prods[0].gstPercentage
-            },
-            {
-              id: `item-${Date.now()}-2`,
-              productId: prods[1].id,
-              productCode: prods[1].productCode,
-              description: prods[1].productName,
-              unit: prods[1].unit,
-              quantity: 3,
-              rate: prods[1].rate,
-              gstRate: prods[1].gstPercentage
-            }
-          ]);
-        }
       } catch (err) {
         console.error('Failed loading quotation setup data', err);
         toast.error('Failed loading products and customer database');
