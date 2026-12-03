@@ -1,0 +1,418 @@
+@import './variables.css';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'react-toastify/dist/ReactToastify.css';
+
+/* Base Reset & Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.min-w-0 {
+  min-width: 0 !important;
+}
+
+@media (min-width: 576px) {
+  .w-sm-auto {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .w-md-auto {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .w-lg-auto {
+    width: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  color: var(--primary-dark-brown);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--primary-dark-brown);
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--secondary-orange);
+}
+
+/* Custom Buttons matching VEDA Industrial Theme */
+.btn-veda-primary {
+  background-color: var(--primary-dark-brown);
+  color: var(--white);
+  border: 1px solid var(--primary-dark-brown);
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-veda-primary:hover, .btn-veda-primary:focus {
+  background-color: var(--primary-brown-hover);
+  border-color: var(--primary-brown-hover);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(84, 36, 13, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-veda-orange {
+  background-color: var(--secondary-orange);
+  color: var(--white);
+  border: 1px solid var(--secondary-orange);
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-veda-orange:hover, .btn-veda-orange:focus {
+  background-color: var(--secondary-orange-hover);
+  border-color: var(--secondary-orange-hover);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(242, 140, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-veda-outline {
+  background-color: transparent;
+  color: var(--primary-dark-brown);
+  border: 1.5px solid var(--primary-dark-brown);
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-veda-outline:hover {
+  background-color: var(--primary-dark-brown);
+  color: var(--white);
+}
+
+.btn-veda-subtle {
+  background-color: var(--light-cream);
+  color: var(--primary-dark-brown);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-veda-subtle:hover {
+  background-color: var(--border-color);
+  color: var(--primary-dark-brown);
+}
+
+/* Custom Cards */
+.veda-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.veda-card-hover:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: #d6c4b2;
+}
+
+/* Badges */
+.badge-status-approved {
+  background-color: var(--status-approved-bg);
+  color: var(--status-approved-text);
+  border: 1px solid rgba(14, 112, 57, 0.2);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+.badge-status-pending, .badge-status-sent {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-text);
+  border: 1px solid rgba(178, 94, 0, 0.2);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+.badge-status-draft {
+  background-color: var(--status-draft-bg);
+  color: var(--status-draft-text);
+  border: 1px solid rgba(75, 85, 99, 0.2);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+.badge-status-rejected {
+  background-color: var(--status-rejected-bg);
+  color: var(--status-rejected-text);
+  border: 1px solid rgba(155, 28, 28, 0.2);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+.badge-status-expired {
+  background-color: var(--status-expired-bg);
+  color: var(--status-expired-text);
+  border: 1px solid rgba(107, 114, 128, 0.2);
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Form Controls */
+.veda-input, .form-control:focus, .form-select:focus {
+  border-color: var(--secondary-orange);
+  box-shadow: 0 0 0 0.2rem rgba(242, 140, 0, 0.15);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--primary-dark-brown);
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Tables */
+.table-veda th {
+  background-color: var(--light-cream);
+  color: var(--primary-dark-brown);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--border-color);
+  padding: 0.85rem 1rem;
+}
+
+.table-veda td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.table-veda tr:hover td {
+  background-color: rgba(247, 238, 230, 0.4);
+}
+
+/* Navbar & Brand Responsive Sizing */
+.navbar-brand-logo {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.veda-hero-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  border-bottom: 5px solid #F28C00;
+}
+
+.veda-hero-logo-img {
+  height: 58px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
+/* Quotation A4 Document Responsive Screen Layout */
+.quotation-a4-page {
+  width: 100%;
+  max-width: 820px;
+  min-height: 1120px;
+  padding: 36px 40px;
+  background-color: #FFFFFF;
+  color: #2C1810;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.quotation-a4-logo {
+  height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.quotation-a4-title {
+  color: #F28C00;
+  letter-spacing: 0.08em;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+/* Force crisp desktop A4 layout during PDF capture */
+.quotation-a4-page.pdf-export-mode {
+  width: 820px !important;
+  max-width: 820px !important;
+  min-height: 1120px !important;
+  padding: 36px 40px !important;
+}
+
+/* Tablet / iPad Breakpoints (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .veda-hero-section {
+    min-height: auto;
+  }
+
+  .navbar .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 0.5rem;
+  }
+
+  .navbar .nav-link {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    border-radius: 6px;
+  }
+
+  .navbar .nav-link:hover,
+  .navbar .nav-link.active {
+    background-color: var(--bg-cream);
+  }
+}
+
+/* Mobile & Small Tablet Breakpoints (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .quotation-a4-page:not(.pdf-export-mode) {
+    min-height: auto;
+    padding: 20px 16px;
+    border-radius: 6px;
+  }
+
+  .quotation-a4-page:not(.pdf-export-mode) .quotation-a4-logo {
+    height: 48px;
+  }
+
+  .quotation-a4-page:not(.pdf-export-mode) .quotation-a4-title {
+    font-size: 1.45rem;
+  }
+
+  .veda-hero-logo-img {
+    height: 46px;
+  }
+
+  .display-4 {
+    font-size: 2rem;
+  }
+
+  .display-5 {
+    font-size: 1.75rem;
+  }
+
+  .display-6 {
+    font-size: 1.5rem;
+  }
+
+  .lead {
+    font-size: 1rem !important;
+  }
+}
+
+/* Small Mobile / iPod Touch Breakpoints (<= 575.98px) */
+@media (max-width: 575.98px) {
+  .navbar-brand-logo {
+    height: 38px;
+  }
+
+  .badge {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.3;
+    max-width: 100%;
+  }
+
+  .btn-lg {
+    padding: 0.65rem 1.1rem !important;
+    font-size: 1rem !important;
+  }
+
+  .quotation-a4-page:not(.pdf-export-mode) {
+    padding: 16px 12px;
+  }
+
+  .quotation-a4-page:not(.pdf-export-mode) .quotation-a4-logo {
+    height: 40px;
+  }
+
+  .quotation-a4-page:not(.pdf-export-mode) .quotation-a4-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+}
+
+/* Print Specific Rules for Quotation */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+  .print-page,
+  .quotation-a4-page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 20px 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

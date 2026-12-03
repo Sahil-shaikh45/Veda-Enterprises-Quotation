@@ -1,0 +1,48 @@
+:root {
+  /* VEDA Enterprises Brand Palette */
+  --primary-dark-brown: #54240D;
+  --primary-brown-hover: #3d1a09;
+  --secondary-orange: #F28C00;
+  --secondary-orange-hover: #d97d00;
+  --secondary-orange-light: #fff2e0;
+  --bg-cream: #FFF8F0;
+  --light-cream: #F7EEE6;
+  --white: #FFFFFF;
+  
+  /* Text & Border Colors */
+  --text-primary: #2C1810;
+  --text-secondary: #6B5E57;
+  --text-muted: #8F8078;
+  --border-color: #E8DDD2;
+  --border-subtle: #F0E6DC;
+  
+  /* Functional / Status Colors */
+  --status-approved-bg: #E6F7ED;
+  --status-approved-text: #0E7039;
+  --status-pending-bg: #FFF4E5;
+  --status-pending-text: #B25E00;
+  --status-draft-bg: #F0F2F5;
+  --status-draft-text: #4B5563;
+  --status-rejected-bg: #FDE8E8;
+  --status-rejected-text: #9B1C1C;
+  --status-expired-bg: #F3F4F6;
+  --status-expired-text: #6B7280;
+
+  /* Typography */
+  --font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-family-mono: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 1px 3px rgba(84, 36, 13, 0.08);
+  --shadow-md: 0 4px 12px rgba(84, 36, 13, 0.08), 0 1px 3px rgba(84, 36, 13, 0.04);
+  --shadow-lg: 0 10px 25px rgba(84, 36, 13, 0.12), 0 4px 10px rgba(84, 36, 13, 0.05);
+  --shadow-card: 0 2px 8px rgba(84, 36, 13, 0.06);
+
+  /* Layout dimensions */
+  --sidebar-width: 260px;
+  --topbar-height: 70px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+}
